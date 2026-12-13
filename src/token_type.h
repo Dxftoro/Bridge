@@ -4,10 +4,10 @@ enum class TokenType : unsigned char {
 	IDENTIFIER,
 	NUMBER,
 	CHARACTER,
-	STRING,
+	QUOT,
 	COMMA,
-	LEFT_BRACKET,
-	RIGHT_BRACKET,
 	NEW_LINE,
 	EOF
 };
+
+const char* tokenTypeToString(TokenType type);

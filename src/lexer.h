@@ -3,20 +3,16 @@
 #include "token.h"
 #include <vector>
 
-enum class LexerState {
-	INITIAL,
-	BREAK,
-	NUMBER,
-	CHARACTER,
-	END
-};
-
 class Lexer {
 private:
-	LexerState state;
+	bool isNumber(char symbol) const;
+	bool isCharacter(char symbol) const;
+	bool isBreak(char symbol) const;
+
+	TokenType defineTokenType(char symbol) const;
 
 public:
 	Lexer();
 
-	std::vector<Token> tokenize(const std::string& text) const;
+	std::vector<Token> tokenize(const std::string& text);
 };
